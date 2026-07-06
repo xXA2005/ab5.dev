@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import WaveBackground from "@/components/WaveBackground";
 import SideNav from "@/components/SideNav";
 import BottomNav from "@/components/BottomNav";
@@ -22,8 +22,7 @@ const sectionComponents = [
 ];
 
 export default function Home() {
-  const { currentSection, direction, goToSection } = useSectionNavigation();
-  const ActiveSection = sectionComponents[currentSection];
+  const { currentSection, goToSection } = useSectionNavigation();
 
   return (
     <div className="relative h-dvh overflow-hidden text-white">
@@ -38,20 +37,22 @@ export default function Home() {
         onSectionChange={goToSection}
       />
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={sections[currentSection].id}
-          initial={{ opacity: 0, x: direction * 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction * -60 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
-        >
-          <SectionContent sectionKey={sections[currentSection].id}>
-            <ActiveSection />
-          </SectionContent>
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        className="flex h-full"
+        animate={{ x: `-${currentSection * 100}vw` }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {sectionComponents.map((Section, index) => (
+          <div key={sections[index].id} className="h-full w-screen shrink-0">
+            <SectionContent
+              sectionKey={sections[index].id}
+              isActive={currentSection === index}
+            >
+              <Section />
+            </SectionContent>
+          </div>
+        ))}
+      </motion.div>
     </div>
   );
 }

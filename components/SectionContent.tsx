@@ -1,42 +1,43 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { staggerSectionContent } from "@/lib/animations";
 
 type SectionContentProps = {
   children: React.ReactNode;
   sectionKey: string;
+  isActive: boolean;
 };
 
 export default function SectionContent({
   children,
   sectionKey,
+  isActive,
 }: SectionContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      if (!isActive) return;
+
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
       staggerSectionContent(containerRef.current, reducedMotion);
     },
-    { dependencies: [sectionKey], scope: containerRef }
+    { dependencies: [sectionKey, isActive], scope: containerRef }
   );
 
-  useEffect(() => {
-    containerRef.current?.scrollTo({ top: 0 });
-  }, [sectionKey]);
-
   return (
-    <div
-      ref={containerRef}
-      data-section-scroll
-      className="flex h-dvh min-h-0 flex-col overflow-y-auto overscroll-y-contain px-5 pb-24 pt-8 [-webkit-overflow-scrolling:touch] md:px-12 md:pb-10 md:pl-24 md:pt-10 lg:px-16 lg:pl-28"
-    >
-      <div className="mx-auto flex w-full max-w-5xl flex-col justify-start py-2 md:py-4">
-        {children}
+    <div className="h-dvh overflow-hidden px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)] md:px-12 md:pb-10 md:pl-24 md:pt-0 lg:px-16 lg:pl-28">
+      <div
+        ref={containerRef}
+        className="h-full overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center py-4 md:py-6">
+          {children}
+        </div>
       </div>
     </div>
   );

@@ -32,7 +32,11 @@ function lerpRGB(a: RGB, b: RGB, t: number): RGB {
   };
 }
 
-function lerpColorState(from: ColorState, to: ColorState, t: number): ColorState {
+function lerpColorState(
+  from: ColorState,
+  to: ColorState,
+  t: number,
+): ColorState {
   return {
     primary: lerpRGB(from.primary, to.primary, t),
     secondary: lerpRGB(from.secondary, to.secondary, t),
@@ -56,7 +60,7 @@ export default function WaveBackground({ sectionIndex }: WaveBackgroundProps) {
 
   useEffect(() => {
     reducedMotionRef.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     const target = colorsFromTheme(sections[sectionIndex].colors);
@@ -108,7 +112,7 @@ export default function WaveBackground({ sectionIndex }: WaveBackgroundProps) {
         colorsRef.current = lerpColorState(
           fromColorsRef.current,
           toColorsRef.current,
-          easeInOut(progress)
+          easeInOut(progress),
         );
         if (progress >= 1) {
           transitionStartRef.current = null;

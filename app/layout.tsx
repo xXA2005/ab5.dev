@@ -18,6 +18,12 @@ export const metadata: Metadata = {
     "Portfolio of Abdullah Zuhair Saleh Balila — Backend and AI engineer specializing in Rust, Go, Python, RAG architectures, and LLM-powered workflows.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{

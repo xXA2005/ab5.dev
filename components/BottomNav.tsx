@@ -14,7 +14,7 @@ export default function BottomNav({
 }: BottomNavProps) {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-black/50 px-2 py-2 backdrop-blur-xl md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-black/50 px-2 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden"
       aria-label="Section navigation"
     >
       <div className="mx-auto flex max-w-lg items-center justify-around">
